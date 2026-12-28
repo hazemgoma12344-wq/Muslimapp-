@@ -1,0 +1,93 @@
+Skip to main content
+عاوز برنامج يكون فيه مواعيد الصلاه والقرأن ويكون فيه اسعار مثبت يقولي ...
+Conversation Log
+
+تم بناء تطبيق «مُسلم» (Muslim) بالكامل وتجميع نسخة APK نهائية جاهزة للتثبيت على هواتف Android 10 وما بعده (minSdk 29، targetSdk 35)، مع التحقق من سلامة التوقيع وجميع الملفات المدمجة.
+
+ملف التثبيت (APK) والمشروع
+ملف التثبيت المباشر: Muslim-v1.0.0.apk (الحجم: 71 MB / 73.6 MB) — موجود أيضاً في app-release.apk
+اسم التطبيق الظاهر على الهاتف: مسلم (com.muslim.muslim_app)
+الأيقونة: أيقونة مخصصة بتصميم خط عربي ذهبي لكلمة «مسلم» بخط Amiri Bold فوق خلفية زمردية مع زخرفة نجمة إسلامية ثمانية في app_icon.png (مُضافة لكل كثافات Android مع النسخة الدائرية).
+مجلد المشروع الكامل: muslim_app
+أبرز ما تم تنفيذه فعلياً داخل التطبيق
+
+الهوية والتصميم العصري الفاخر (RTL بالكامل)
+
+نظام ألوان دمشقي/زمردي مع لمسات ذهبية في الوضعين النهاري والليلي والتلقائي عبر app_theme.dart.
+خطوط عربية مدمجة تعمل بدون إنترنت: Cairo للواجهة، Amiri للنصوص والتفاسير والأحاديث، وAmiriQuran للمصحف الشريف.
+
+المصحف السوري الملون بالتجويد (604 صفحة حقيقية) — mushaf_screen.dart
+
+عرض صفحات مصحف حقيقية (PageView أفقي من اليمين إلى اليسار) وليست سطوراً عادية، مع إطار دمشقي مزدوج مرسوم بـ CustomPainter في islamic_ornaments.dart.
+تلوين حقيقي لأحكام التجويد والمدود (المد اللازم، المتصل، الجائز/العارض، الطبيعي، الغنة والإدغام بغنة، الإخفاء، الإقلاب، القلقلة، همزة الوصل واللام الشمسية) عبر tajweed_parser.dart من نص quran-tajweed الرسمي (كامل 114 سورة / 6,236 آية / 604 صفحة مدمج بدون إنترنت).
+دليل تفاعلي لشرح كل لون من ألوان التجويد.
+فهرس سريع للانتقال بين السور (114) والأجزاء (30) والأحزاب (60) والصفحات (1–604) والعلامات المرجعية.
+بحث سريع بدون تشكيل في جميع آيات القرآن.
+تكبير وتصغير باللمس (InteractiveViewer) + شريط التحكم في حجم الخط + 3 مظاهر لصفحة المصحف (ورقي فاتح، شامي دافئ، ليلي).
+الضغط على أي آية يفتح نافذة فيها: التفسير الفوري (5 تفاسير)، الاستماع للآية بصوت الشيخ محمد صديق المنشاوي، حفظ علامة مرجعية، نسخ ومشاركة.
+
+القرآن الكريم صوتياً + الشيخ محمد صديق المنشاوي (بدون إنترنت) — audio_screen.dart وaudio_service.dart
+
+قسم رئيسي مميز للشيخ محمد صديق المنشاوي بأربع نسخ كاملة (114 سورة لكل نسخة): المرتل، المجود، المصحف المعلم، وتسجيل 1967م.
+23 سورة مدمجة فعلياً داخل الـ APK بصوت المنشاوي (المرتل) للعمل فوراً بدون إنترنت: الفاتحة + من الضحى إلى الناس (001 و093–114)، مع زر تحميل فردي أو تحميل كامل لباقي الـ 114 سورة وتخزينها محلياً للعمل الدائم بدون إنترنت. (توضيح صريح: لم يتم دمج المصحف الكامل 114 سورة داخل ملف APK واحد حتى لا يتجاوز حجم التطبيق 500 ميجابايت، لكن التحميل المحلي متاح من داخل التطبيق بنقرة واحدة).
+مكتبة قراء كبيرة (50 قارئاً مدمجة في القائمة + زر مزامنة لجلب الـ 248 قارئاً من mp3quran.net) تتصدرها: المنشاوي، محمود خليل الحصري، محمود علي البنا، عبد الباسط عبد الصمد، محمد أيوب، ياسر الدوسري وغيرهم.
+مشغل صوتي احترافي عائم وشاشة مشغل كاملة مع: التحكم في سرعة التشغيل (0.5x – 2.0x)، التكرار، الانتقال بين السور، وحفظ آخر سورة وموضع استماع.
+
+مواقيت الصلاة والعداد التنازلي بتوقيت القاهرة — prayer_screen.dart وprayer_service.dart
+
+يعمل بدون إنترنت بحساب فلكي دقيق (adhan) مع اعتبار القاهرة، مصر وطريقة الهيئة المصرية العامة للمساحة افتراضياً، ومع مراعاة التوقيت الصيفي/الشتوي المصري تلقائياً.
+عداد تنازلي مباشر يتحدث كل ثانية للصلاة القادمة + عرض الشروق والصلوات الخمس + اتجاه القبلة بالدرجات.
+منتقي 37 مدينة مصرية وعربية وعالمية + اختيار طريقة الحساب + المذهب (الجمهور / الحنفي) + تنبيهات محلية لكل صلاة.
+
+مكتبة التفسير (5 تفاسير) — quran_service.dart وlibrary_screen.dart
+
+التفسير الميسر مدمج كاملاً (6,236 آية بدون إنترنت).
+ابن كثير، الطبري، السعدي، الجلالين: تُحمّل من مصدر موثوق (spa5k/tafsir_api) وتُحفظ محلياً تلقائياً عند فتحها لتعمل لاحقاً بدون إنترنت.
+
+الأحاديث النبوية + الأذكار + الإضافات — hadith_service.dart وlibrary_screen.dart
+
+9 كتب حديثية موثقة (الأربعون النووية كاملة 42، القدسية كاملة 40، رياض الصالحين 120 مدمج / 1,896 إجمالي، و60 حديثاً مدمجاً لكل من صحيح البخاري، صحيح مسلم، سنن أبي داود، جامع الترمذي، سنن النسائي، سنن ابن ماجه بإجمالي 562 حديثاً مدمجاً بدون إنترنت + تحميل أبواب الكتب الستة كاملة أونلاين مع حفظها محلياً!).
+بحث عربي، مفضلة محفوظة، حديث يومي على الرئيسية، نسخ ومشاركة.
+الأذكار اليومية (الصباح، المساء، بعد الصلاة، النوم، الاستيقاظ بعدادات لمسية تفاعلية).
+المسبحة الإلكترونية (اهتزاز + أهداف 33/99/100/مفتوح + حفظ المجموع الكلي).
+الأدعية النبوية المصنفة، أسماء الله الحسنى (99 اسماً مع شرح معانيها)، والتقويم الهجري الشهري مع المناسبات الإسلامية.
+نتائج الفحص والبناء
+flutter analyze: 0 أخطاء في جميع ملفات التطبيق lib/.
+flutter test: نجحت جميع الاختبارات الأربعة (4/4 passed) لتحليل ألوان التجويد، التطبيع العربي والأرقام، حساب مواقيت القاهرة، وقوائم البيانات.
+flutter build apk --release: تم البناء بنجاح (✓ Built app-release.apk).
+aapt2 dump badging & apksigner verify:
+minSdkVersion: 29 (Android 10+) | targetSdkVersion: 35
+application-label: 'مسلم'
+التوقيع الرقمي صالح (موقع بمفتاح Debug الافتراضي للتثبيت المباشر؛ وللنشر على Google Play يمكن توقيعه بمفتاح Release خاص).
+ايوا فين رابط التحميل 
+
+muslim_app 
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <application
+        android:label="muslim_app"
+        android:label="مسلم"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
